@@ -9,7 +9,13 @@
     "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck"
   },
   "private": true,
+  "dependencies": {
+    "@huggingface/transformers": "^4.1.0",
+    "@workspace/api-zod": "workspace:*"
+  },
   "devDependencies": {
+    "@types/node": "catalog:",
+    "@vercel/node": "^5.1.14",
     "typescript": "~5.9.2",
     "prettier": "^3.8.1"
   }

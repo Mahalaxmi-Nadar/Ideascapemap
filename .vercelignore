@@ -1,0 +1,15 @@
+# Replit-only artifacts (not deployed to Vercel)
+artifacts/mockup-sandbox/dist
+artifacts/api-server/dist
+artifacts/thoughts/dist
+
+# Local logs / caches
+.local
+attached_assets
+*.log
+.cache
+.replit
+replit.nix
+
+# Workspace tooling that Vercel doesn't need
+scripts

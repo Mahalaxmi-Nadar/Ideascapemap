@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "pnpm install --no-frozen-lockfile",
+  "buildCommand": "pnpm --filter @workspace/thoughts run build",
+  "outputDirectory": "artifacts/thoughts/dist/public",
+  "functions": {
+    "api/graph.ts": {
+      "maxDuration": 60,
+      "memory": 3008
+    },
+    "api/healthz.ts": {
+      "maxDuration": 10,
+      "memory": 512
+    }
+  },
+  "rewrites": [
+    { "source": "/api/healthz", "destination": "/api/healthz" },
+    { "source": "/api/graph", "destination": "/api/graph" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}
