@@ -5,27 +5,37 @@ import path from "path";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 import { mockupPreviewPlugin } from "./mockupPreviewPlugin";
 
+// PORT / BASE_PATH are only required for `dev` and `preview` (serve commands).
+// `build` does not need them, so we fall back to safe defaults to keep
+// `pnpm run build` green in CI / deploy environments.
+const isServe =
+  process.argv.includes("dev") ||
+  process.argv.includes("serve") ||
+  process.argv.includes("preview");
+
 const rawPort = process.env.PORT;
 
-if (!rawPort) {
+if (isServe && !rawPort) {
   throw new Error(
     "PORT environment variable is required but was not provided.",
   );
 }
 
-const port = Number(rawPort);
+const port = rawPort ? Number(rawPort) : 5173;
 
-if (Number.isNaN(port) || port <= 0) {
+if (isServe && (Number.isNaN(port) || port <= 0)) {
   throw new Error(`Invalid PORT value: "${rawPort}"`);
 }
 
-const basePath = process.env.BASE_PATH;
+const envBasePath = process.env.BASE_PATH;
 
-if (!basePath) {
+if (isServe && !envBasePath) {
   throw new Error(
     "BASE_PATH environment variable is required but was not provided.",
   );
 }
+
+const basePath = envBasePath ?? "/";
 
 export default defineConfig({
   base: basePath,
